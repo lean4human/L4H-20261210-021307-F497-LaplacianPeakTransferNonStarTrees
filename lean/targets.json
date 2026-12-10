@@ -24,6 +24,30 @@
           "value": "本题考察在顶点数任意大的非星形树中，连续时间量子行走能否在一对顶点间达到拉普拉斯谱振幅上界。"
         }
       },
+      "review": {
+        "boundary_cases": "The lower bound includes zero and all star parameters are included. The transfer condition requires distinct vertices and covers every real time as a candidate.",
+        "correspondence": {
+          "conclusion": "For each natural bound on order there must be such a tree with a distinct pair for which some real time gives exact equality to the spectral amplitude bound.",
+          "correspondence": "There are finitely many simple graph isomorphism classes at each order and each finite tree may be labelled by Fin n. Infinitely many classes is equivalent to unbounded order.",
+          "definitions": "The graph uses its ordinary Laplacian, the positive-sign matrix exponential, its orthogonal eigenspace projectors, and the entrywise absolute-value sum over distinct eigenvalues.",
+          "hypotheses": "The witnesses are finite simple unweighted trees. They are outside all star isomorphism classes and the two vertices belong to the same tree and are distinct.",
+          "reviewer": "site-review-s0FujlioN_haSpABjnGCUpjzNx9x0XV-vhFFbiYiGRk",
+          "scope": "The reviewed claim is 7.1 with the Laplacian generator. Other §7 questions concern classification, adjacency dynamics, edges versus distance and strong cospectrality.",
+          "source_statement": "Open Problem 7.1, §7, p. 21 of arXiv:2505.11986v4 asks whether infinitely many non-star trees admit Laplacian peak state transfer. Figure 10 supplies one example."
+        },
+        "dependencies": "The frozen proposition uses Mathlib’s simple graphs, real graph Laplacian, orthonormal Hermitian eigenbasis and complex matrix exponential.",
+        "domains": "Orders and star parameters are natural numbers, the graph is on Fin n, projections are real matrices, and the propagator is a complex matrix at a real time.",
+        "evidence": {
+          "audit_sha256": "d81d8203698f5ab135d71d6ef977999f09cacaef3a07b8e9633b1c2983a0e424",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d96e3ba3647ad39cd49ecf413f709b405d4993839a5a93078b1a5aa9f34fabe4"
+        },
+        "nonvacuity": "Figure 10 reports one ten-vertex non-star example within the domain. The quantified target asks for witnesses of arbitrarily large order.",
+        "preparer": "site-publication-75d85ed8cc1605cdc164c0796ed06c3b37f75d5e",
+        "reviewer": "site-review-s0FujlioN_haSpABjnGCUpjzNx9x0XV-vhFFbiYiGRk",
+        "source_sha256": "8d72cfc88c07e304e5ffd33baed1536c234e27c190ecedd7ea006147c563c097",
+        "target_digest": "c1bde985230b9b6ed577ea0730039b31f74c12d3be712198fd32d852ed5ecfa7"
+      },
       "source": {
         "authors": [
           "Gabriel Coutinho",
@@ -36,7 +60,7 @@
         "revision": "75d85ed8cc1605cdc164c0796ed06c3b37f75d5e",
         "sha256": "8d72cfc88c07e304e5ffd33baed1536c234e27c190ecedd7ea006147c563c097"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c1bde985230b9b6ed577ea0730039b31f74c12d3be712198fd32d852ed5ecfa7"
     }
   }
