@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $T$ be a finite simple tree with adjacency matrix $A$ and diagonal degree matrix $D$. Put $L=D-A$ and $U(t)=\\exp(\\mathrm{i}tL)$ for $t\\in\\mathbb{R}$.",
+      "id": "laplacian-walk",
+      "lean_fragment": "noncomputable def LaplacianPeakTransferTreesTarget.lapPropagator {n : ℕ}\n    (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (tau : ℝ) :\n    Matrix (Fin n) (Fin n) ℂ :=\n  NormedSpace.exp (((tau : ℂ) * Complex.I) • (G.lapMatrix ℝ).map (algebraMap ℝ ℂ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each distinct eigenvalue $\\theta$ of $L$, let $E_\\theta$ be the orthogonal projection onto its eigenspace.",
+      "id": "eigenspace-projectors",
+      "lean_fragment": "noncomputable def LaplacianPeakTransferTreesTarget.lapIdempotent {n : ℕ}\n    (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (theta : ℝ) :\n    Matrix (Fin n) (Fin n) ℝ := by\n  classical\n  let hL := G.isHermitian_lapMatrix ℝ\n  exact ∑ i with hL.eigenvalues i = theta,\n    vecMulVec ⇑(hL.eigenvectorBasis i) ⇑(hL.eigenvectorBasis i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define the spectral bound on the transfer amplitude from $u$ to $v$ by\n$$\nB(L)_{v,u}=\\sum_{\\theta\\in\\operatorname{spec}(L)}\\bigl|(E_\\theta)_{v,u}\\bigr|.\n$$",
+      "id": "spectral-bound",
+      "lean_fragment": "noncomputable def LaplacianPeakTransferTreesTarget.boundingEntry {n : ℕ}\n    (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (v u : Fin n) : ℝ := by\n  classical\n  let hL := G.isHermitian_lapMatrix ℝ\n  exact ∑ theta ∈ univ.image hL.eigenvalues,\n    |LaplacianPeakTransferTreesTarget.lapIdempotent G theta v u|",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "There is Laplacian peak state transfer from $u$ to $v$ if $u\\ne v$ and some real time $\\tau$ satisfies $|U(\\tau)_{v,u}|=B(L)_{v,u}$.",
+      "id": "peak-transfer",
+      "lean_fragment": "def LaplacianPeakTransferTreesTarget.peakTransfer {n : ℕ}\n    (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (u v : Fin n) : Prop :=\n  u ≠ v ∧ ∃ tau : ℝ,\n    ‖LaplacianPeakTransferTreesTarget.lapPropagator G tau v u‖ =\n      LaplacianPeakTransferTreesTarget.boundingEntry G v u",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The trees are finite, simple, and unweighted. The exclusion is up to graph isomorphism for every $m\\ge 0$.",
+      "id": "trees-and-star-exclusion",
+      "lean_fragment": "  ∀ N : ℕ, ∃ n ≥ N, ∃ T : SimpleGraph (Fin n),\n    T.IsTree ∧ (∀ m : ℕ, IsEmpty (T ≃g completeBipartiteGraph (Fin 1) (Fin m))) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Are there infinitely many pairwise nonisomorphic trees with Laplacian peak state transfer, each outside every star isomorphism class $K_{1,m}$? Equivalently, for every integer $N\\ge 0$, is there such a tree on at least $N$ vertices that admits this transfer between some pair of distinct vertices?",
+      "id": "unbounded-order",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ N : ℕ, ∃ n ≥ N, ∃ T : SimpleGraph (Fin n),\n    T.IsTree ∧ (∀ m : ℕ, IsEmpty (T ≃g completeBipartiteGraph (Fin 1) (Fin m))) ∧\n      ∃ u v, LaplacianPeakTransferTreesTarget.peakTransfer T u v",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-75d85ed8cc1605cdc164c0796ed06c3b37f75d5e",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses infinitude as unbounded order, excludes each star isomorphism class and asks for a pair of distinct vertices and a real time attaining the spectral amplitude bound.",
+      "credit": "Gabriel Coutinho, Krystal Guo and Vincent Schmeits pose Open Problem 7.1 in arXiv:2505.11986v4. The fixed TrureTuring declaration LaplacianPeakTransferTrees.result proves the affirmative answer.",
+      "motivation": "The paper finds Laplacian peak transfer in stars and one non-star tree of order ten. It asks whether infinitely many nonisomorphic non-star trees have such transfer.",
+      "statement": "Let $T$ be a finite simple tree with adjacency matrix $A$ and diagonal degree matrix $D$. Put $L=D-A$ and $U(t)=\\exp(\\mathrm{i}tL)$ for $t\\in\\mathbb{R}$. For each distinct eigenvalue $\\theta$ of $L$, let $E_\\theta$ be the orthogonal projection onto its eigenspace. Define the spectral bound on the transfer amplitude from $u$ to $v$ by\n$$\nB(L)_{v,u}=\\sum_{\\theta\\in\\operatorname{spec}(L)}\\bigl|(E_\\theta)_{v,u}\\bigr|.\n$$\nThere is Laplacian peak state transfer from $u$ to $v$ if $u\\ne v$ and some real time $\\tau$ satisfies $|U(\\tau)_{v,u}|=B(L)_{v,u}$.\n\nAre there infinitely many pairwise nonisomorphic trees with Laplacian peak state transfer, each outside every star isomorphism class $K_{1,m}$? Equivalently, for every integer $N\\ge 0$, is there such a tree on at least $N$ vertices that admits this transfer between some pair of distinct vertices?",
+      "title": "Infinitely Many Non-Star Trees with Laplacian Peak State Transfer (Coutinho–Guo–Schmeits, 7.1)"
+    },
+    "zh": {
+      "contribution": "Lean 命题用顶点数无上界刻画同构类的无穷性，排除每个星图同构类，并要求在每棵见证树中有一对不同顶点在某个实数时刻达到谱振幅上界。",
+      "credit": "Gabriel Coutinho、Krystal Guo 与 Vincent Schmeits 在 arXiv:2505.11986v4 提出开放问题 7.1。TrureTuring 的固定声明 LaplacianPeakTransferTrees.result 给出肯定解答。",
+      "motivation": "论文在星图及一棵十顶点非星形树中观察到拉普拉斯峰值态转移，并问是否有无穷多棵两两不同构的非星形树具有这种转移。",
+      "statement": "设 $T$ 为有限简单树，$A$ 为其邻接矩阵，$D$ 为其对角度矩阵。令 $L=D-A$，并对 $t\\in\\mathbb{R}$ 定义 $U(t)=\\exp(\\mathrm{i}tL)$。对 $L$ 的每个不同特征值 $\\theta$，令 $E_\\theta$ 为到相应特征空间的正交投影。定义从 $u$ 到 $v$ 的转移振幅的谱上界\n$$\nB(L)_{v,u}=\\sum_{\\theta\\in\\operatorname{spec}(L)}\\bigl|(E_\\theta)_{v,u}\\bigr|.\n$$\n若 $u\\ne v$，且存在实数时刻 $\\tau$ 使 $|U(\\tau)_{v,u}|=B(L)_{v,u}$，则称从 $u$ 到 $v$ 发生拉普拉斯峰值态转移。\n\n是否存在无穷多棵两两不同构、且均不同构于任何星图 $K_{1,m}$ 的树，使每棵树都有一对不同顶点发生拉普拉斯峰值态转移？等价地，对每个非负整数 $N$，是否能找到一棵至少有 $N$ 个顶点并具有上述性质的树？",
+      "title": "具有拉普拉斯峰值态转移的无穷多棵非星形树（Coutinho–Guo–Schmeits，开放问题 7.1）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-021307-F497-LaplacianPeakTransferNonStarTrees",
+  "review_scope": {
+    "boundary_cases": "The lower bound includes zero and all star parameters are included. The transfer condition requires distinct vertices and covers every real time as a candidate.",
+    "correspondence": {
+      "conclusion": "For each natural bound on order there must be such a tree with a distinct pair for which some real time gives exact equality to the spectral amplitude bound.",
+      "correspondence": "There are finitely many simple graph isomorphism classes at each order and each finite tree may be labelled by Fin n. Infinitely many classes is equivalent to unbounded order.",
+      "definitions": "The graph uses its ordinary Laplacian, the positive-sign matrix exponential, its orthogonal eigenspace projectors, and the entrywise absolute-value sum over distinct eigenvalues.",
+      "hypotheses": "The witnesses are finite simple unweighted trees. They are outside all star isomorphism classes and the two vertices belong to the same tree and are distinct.",
+      "reviewer": "site-review-s0FujlioN_haSpABjnGCUpjzNx9x0XV-vhFFbiYiGRk",
+      "scope": "The reviewed claim is 7.1 with the Laplacian generator. Other §7 questions concern classification, adjacency dynamics, edges versus distance and strong cospectrality.",
+      "source_statement": "Open Problem 7.1, §7, p. 21 of arXiv:2505.11986v4 asks whether infinitely many non-star trees admit Laplacian peak state transfer. Figure 10 supplies one example."
+    },
+    "dependencies": "The frozen proposition uses Mathlib’s simple graphs, real graph Laplacian, orthonormal Hermitian eigenbasis and complex matrix exponential.",
+    "domains": "Orders and star parameters are natural numbers, the graph is on Fin n, projections are real matrices, and the propagator is a complex matrix at a real time.",
+    "nonvacuity": "Figure 10 reports one ten-vertex non-star example within the domain. The quantified target asks for witnesses of arbitrarily large order.",
+    "preparer": "site-publication-75d85ed8cc1605cdc164c0796ed06c3b37f75d5e",
+    "reviewer": "site-review-s0FujlioN_haSpABjnGCUpjzNx9x0XV-vhFFbiYiGRk",
+    "source_sha256": "8d72cfc88c07e304e5ffd33baed1536c234e27c190ecedd7ea006147c563c097",
+    "target_digest": "c1bde985230b9b6ed577ea0730039b31f74c12d3be712198fd32d852ed5ecfa7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Gabriel Coutinho",
+      "Krystal Guo",
+      "Vincent Schmeits"
+    ],
+    "locator": "arXiv:2505.11986v4, §7, Open Problem 7.1, printed p. 21 (PDF p. 21). The Laplacian is defined in §2, p. 4, and the spectral bound and peak state transfer in §3, pp. 4–5.",
+    "path": "README.md",
+    "prior_credit": "Coutinho, Guo, and Schmeits pose Open Problem 7.1 and report one ten-vertex non-star example in Figure 10. The fixed TrureTuring declaration proves the existence of non-star trees of unbounded order with Laplacian peak state transfer.",
+    "revision": "75d85ed8cc1605cdc164c0796ed06c3b37f75d5e",
+    "sha256": "8d72cfc88c07e304e5ffd33baed1536c234e27c190ecedd7ea006147c563c097"
+  },
+  "source_digest": "8d72cfc88c07e304e5ffd33baed1536c234e27c190ecedd7ea006147c563c097",
+  "sources": {
+    "README.md": {
+      "sha256": "8d72cfc88c07e304e5ffd33baed1536c234e27c190ecedd7ea006147c563c097"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix Finset\nopen scoped Classical Matrix.Norms.L2Operator\n\n/-- The orthogonal projection onto the eigenspace for the real eigenvalue `theta`. -/\nnoncomputable def LaplacianPeakTransferTreesTarget.lapIdempotent {n : ℕ}\n    (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (theta : ℝ) :\n    Matrix (Fin n) (Fin n) ℝ := by\n  classical\n  let hL := G.isHermitian_lapMatrix ℝ\n  exact ∑ i with hL.eigenvalues i = theta,\n    vecMulVec ⇑(hL.eigenvectorBasis i) ⇑(hL.eigenvectorBasis i)\n\n/-- The spectral bound for the amplitude from `u` to `v`. -/\nnoncomputable def LaplacianPeakTransferTreesTarget.boundingEntry {n : ℕ}\n    (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (v u : Fin n) : ℝ := by\n  classical\n  let hL := G.isHermitian_lapMatrix ℝ\n  exact ∑ theta ∈ univ.image hL.eigenvalues,\n    |LaplacianPeakTransferTreesTarget.lapIdempotent G theta v u|\n\n/-- The transition matrix at real time `tau`. -/\nnoncomputable def LaplacianPeakTransferTreesTarget.lapPropagator {n : ℕ}\n    (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (tau : ℝ) :\n    Matrix (Fin n) (Fin n) ℂ :=\n  NormedSpace.exp (((tau : ℂ) * Complex.I) • (G.lapMatrix ℝ).map (algebraMap ℝ ℂ))\n\ndef LaplacianPeakTransferTreesTarget.peakTransfer {n : ℕ}\n    (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (u v : Fin n) : Prop :=\n  u ≠ v ∧ ∃ tau : ℝ,\n    ‖LaplacianPeakTransferTreesTarget.lapPropagator G tau v u‖ =\n      LaplacianPeakTransferTreesTarget.boundingEntry G v u\n\n/-- Open Problem 7.1 on the existence of arbitrarily large non-star trees with peak transfer. -/\ndef wishpool_target_prop : Prop :=\n  ∀ N : ℕ, ∃ n ≥ N, ∃ T : SimpleGraph (Fin n),\n    T.IsTree ∧ (∀ m : ℕ, IsEmpty (T ≃g completeBipartiteGraph (Fin 1) (Fin m))) ∧\n      ∃ u v, LaplacianPeakTransferTreesTarget.peakTransfer T u v\n",
+    "state": "preparing",
+    "target_digest": "c1bde985230b9b6ed577ea0730039b31f74c12d3be712198fd32d852ed5ecfa7"
+  },
+  "target_id": "proposition"
+}
