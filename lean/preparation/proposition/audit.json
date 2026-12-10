@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero and negative times are in the domain. At zero the exponential is the identity matrix and all off-diagonal entries vanish.",
+      "clause": "laplacian-walk",
+      "conclusion": "The transition matrix in Lean agrees with the positive-sign exponential U(t) = exp(itL) in §2.",
+      "definitions": "G.lapMatrix ℝ is degree minus adjacency. The entries are embedded in ℂ before taking the exponential of i times t times the Laplacian.",
+      "dependencies": "Mathlib supplies the graph Laplacian, complex scalar embedding and the matrix exponential used in the target.",
+      "hypotheses": "The §7 context is finite simple unweighted trees. SimpleGraph on Fin n represents the graph and IsTree supplies the tree condition.",
+      "nonvacuity": "The generator and walk are defined for each finite tree in the claim, including the ten-vertex example in Figure 10.",
+      "quantifiers": "For each finite tree the walk is defined at every real time t. The existence of a transfer time is a separate condition.",
+      "scope_and_credit": "Coutinho, Guo and Schmeits give the walk convention and Laplacian in §2, p. 4. The claim uses L as the generator.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A repeated eigenvalue uses all the basis vectors in its eigenspace. Values outside the spectrum yield an empty sum and never enter B.",
+      "clause": "eigenspace-projectors",
+      "conclusion": "lapIdempotent computes the projector onto the complete eigenspace of theta used in the paper’s decomposition.",
+      "definitions": "The real orthonormal eigenvectors of eigenvalue theta give rank-one outer products. Their sum is the orthogonal projection E_theta.",
+      "dependencies": "The definition uses isHermitian_lapMatrix, the orthonormal eigenvector basis, and vecMulVec for the outer products.",
+      "hypotheses": "The undirected graph Laplacian is real symmetric. Mathlib’s Hermitian eigensystem gives the real orthonormal basis used here.",
+      "nonvacuity": "The constant vector of a positive-order tree lies in the zero eigenspace, whose projection contributes to the bound.",
+      "quantifiers": "Each real spectral value theta has one projector. All basis indices with that eigenvalue contribute to that same projector.",
+      "scope_and_credit": "Section 3, pp. 4–5, gives the paper’s eigenspace projections. The frozen target states them as orthonormal-basis sums.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero projection entries contribute zero. The absolute value is taken after constructing the full projector even for repeated eigenvalues.",
+      "clause": "spectral-bound",
+      "conclusion": "boundingEntry G v u is B(L)_{v,u}, the upper bound on the modulus of the transfer amplitude at every real time.",
+      "definitions": "univ.image hL.eigenvalues forms the distinct spectrum. Each summand is the absolute value of the projector entry in row v and column u.",
+      "dependencies": "The definition uses lapIdempotent and the finite-set image. The paper’s bound follows from the triangle inequality and the unit-modulus factors.",
+      "hypotheses": "The frozen manuscript and Lean both use the orthogonal eigenspace projectors of the ordinary real Laplacian of the same graph.",
+      "nonvacuity": "The zero-eigenvalue projector on a connected n-vertex tree of positive order contributes 1/n at each pair of vertices.",
+      "quantifiers": "For every ordered vertex pair the sum ranges once over each distinct eigenvalue of its graph Laplacian.",
+      "scope_and_credit": "Section 3, p. 5, defines the general bounding matrix B(M). The frozen formula and Lean give its specialization to L.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The distinctness condition excludes diagonal pairs. At time zero the off-diagonal propagator entry vanishes, whereas the connected-tree bound is positive.",
+      "clause": "peak-transfer",
+      "conclusion": "The spectral upper bound is attained at tau. The required equality allows an amplitude below one.",
+      "definitions": "peakTransfer conjoins u ≠ v with existence of tau and equality between the complex entry norm and the real bounding entry.",
+      "dependencies": "The predicate uses lapPropagator and boundingEntry. The norm is applied to the scalar entry of the propagator.",
+      "hypotheses": "The graph generates the ordinary Laplacian walk. The amplitude from u to v uses row v and column u throughout.",
+      "nonvacuity": "The ten-vertex non-star example in Figure 10 realizes the finite-time condition and supplies a concrete instance in the domain.",
+      "quantifiers": "A transfer witness consists of distinct vertices on the same tree and one real time tau attaining the bound for that pair.",
+      "scope_and_credit": "Section 3, p. 5, defines peak transfer. This same equality is the transfer property in Open Problem 7.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The natural star parameter includes m = 0 and m = 1, giving the singleton and the two-vertex edge. A transfer witness also needs distinct vertices.",
+      "clause": "trees-and-star-exclusion",
+      "conclusion": "Each witness lies outside every star isomorphism class, as required by Open Problem 7.1 and its preceding context.",
+      "definitions": "IsTree expresses connectedness and acyclicity. IsEmpty of the graph isomorphism type rules out an isomorphism to the star.",
+      "dependencies": "Mathlib provides SimpleGraph, IsTree, graph isomorphism and completeBipartiteGraph on the sum of the two star parts.",
+      "hypotheses": "Each witness is a finite simple undirected unweighted tree. The isomorphism condition concerns adjacency and allows arbitrary labels.",
+      "nonvacuity": "Figure 10 reports a ten-vertex non-star tree as well as two stars. The non-star domain includes the first of these examples.",
+      "quantifiers": "For every witness T the non-star condition quantifies over all natural m. The tree vertices can be relabelled by Fin n.",
+      "scope_and_credit": "Section 7, p. 21, identifies the stars as complete bipartite K_{1,m} and excludes them in Open Problem 7.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "N may be zero. Every witness still needs distinct vertices and must meet the exclusion of all stars and the peak equality.",
+      "clause": "unbounded-order",
+      "conclusion": "wishpool_target_prop takes the affirmative direction of Open Problem 7.1. Witnesses at unbounded orders yield infinitely many classes.",
+      "definitions": "There are only finitely many simple graph isomorphism classes at any fixed order. Infinitely many classes therefore amount to unbounded orders.",
+      "dependencies": "Relabelling gives a graph on Fin n. At each n there are finitely many subsets of unordered vertex pairs, yielding finitely many classes.",
+      "hypotheses": "The witness tree must meet the non-star condition and admit a transfer pair. The order bound is a parameter to the existential claim.",
+      "nonvacuity": "The paper’s one non-star example supplies a witness at a fixed order. The proposition asks for one for every natural lower bound.",
+      "quantifiers": "For every natural N there is an order n at least N, a non-star tree on Fin n, and a distinct vertex pair with an attaining real time.",
+      "scope_and_credit": "Coutinho, Guo and Schmeits pose 7.1 in arXiv:2505.11986v4. The fixed TrureTuring result establishes the affirmative solution.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d96e3ba3647ad39cd49ecf413f709b405d4993839a5a93078b1a5aa9f34fabe4",
+  "repository": "lean4human/L4H-20261210-021307-F497-LaplacianPeakTransferNonStarTrees",
+  "reviewer_operation": "site-review-s0FujlioN_haSpABjnGCUpjzNx9x0XV-vhFFbiYiGRk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "This review covers the full Open Problem 7.1 in §7, p. 21, its preceding definition of stars as complete bipartite K_{1,m}, and the ten-vertex non-star example in Figure 10. Sections 2–3 specify the ordinary Laplacian, positive imaginary exponential, real time, projections and sum over distinct eigenvalues, and exact attainment between distinct vertices. The decoded texts and frozen Lean cover each condition. Relabelling to Fin n and finiteness of graph classes for each order justify the equivalence of infinitude with the witness for every lower bound. The paper poses 7.1 and illustrates one non-star example. The pinned TrureTuring declaration proves the full affirmative target. Other questions in §7 have separate coordinates.",
+  "source_digest": "8d72cfc88c07e304e5ffd33baed1536c234e27c190ecedd7ea006147c563c097",
+  "target_id": "proposition"
+}
