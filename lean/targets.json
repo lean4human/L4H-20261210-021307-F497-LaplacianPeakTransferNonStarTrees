@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-021307-F497-LaplacianPeakTransferNonStarTrees",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $T$ be a finite simple tree with adjacency matrix $A$ and diagonal degree matrix $D$. Put $L=D-A$ and $U(t)=\\exp(\\mathrm{i}tL)$ for $t\\in\\mathbb{R}$. For each distinct eigenvalue $\\theta$ of $L$, let $E_\\theta$ be the orthogonal projection onto its eigenspace. Define the spectral bound on the transfer amplitude from $u$ to $v$ by\n$$\nB(L)_{v,u}=\\sum_{\\theta\\in\\operatorname{spec}(L)}\\bigl|(E_\\theta)_{v,u}\\bigr|.\n$$\nThere is Laplacian peak state transfer from $u$ to $v$ if $u\\ne v$ and some real time $\\tau$ satisfies $|U(\\tau)_{v,u}|=B(L)_{v,u}$.\n\nAre there infinitely many pairwise nonisomorphic trees with Laplacian peak state transfer, each outside every star isomorphism class $K_{1,m}$? Equivalently, for every integer $N\\ge 0$, is there such a tree on at least $N$ vertices that admits this transfer between some pair of distinct vertices?",
+          "title": "Infinitely Many Non-Star Trees with Laplacian Peak State Transfer (Coutinho–Guo–Schmeits, 7.1)",
+          "value": "The question asks whether attainment of the Laplacian spectral amplitude bound persists in non-star trees of arbitrarily large order."
+        },
+        "zh": {
+          "statement": "设 $T$ 为有限简单树，$A$ 为其邻接矩阵，$D$ 为其对角度矩阵。令 $L=D-A$，并对 $t\\in\\mathbb{R}$ 定义 $U(t)=\\exp(\\mathrm{i}tL)$。对 $L$ 的每个不同特征值 $\\theta$，令 $E_\\theta$ 为到相应特征空间的正交投影。定义从 $u$ 到 $v$ 的转移振幅的谱上界\n$$\nB(L)_{v,u}=\\sum_{\\theta\\in\\operatorname{spec}(L)}\\bigl|(E_\\theta)_{v,u}\\bigr|.\n$$\n若 $u\\ne v$，且存在实数时刻 $\\tau$ 使 $|U(\\tau)_{v,u}|=B(L)_{v,u}$，则称从 $u$ 到 $v$ 发生拉普拉斯峰值态转移。\n\n是否存在无穷多棵两两不同构、且均不同构于任何星图 $K_{1,m}$ 的树，使每棵树都有一对不同顶点发生拉普拉斯峰值态转移？等价地，对每个非负整数 $N$，是否能找到一棵至少有 $N$ 个顶点并具有上述性质的树？",
+          "title": "具有拉普拉斯峰值态转移的无穷多棵非星形树（Coutinho–Guo–Schmeits，开放问题 7.1）",
+          "value": "本题考察在顶点数任意大的非星形树中，连续时间量子行走能否在一对顶点间达到拉普拉斯谱振幅上界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Gabriel Coutinho",
+          "Krystal Guo",
+          "Vincent Schmeits"
+        ],
+        "locator": "arXiv:2505.11986v4, §7, Open Problem 7.1, printed p. 21 (PDF p. 21). The Laplacian is defined in §2, p. 4, and the spectral bound and peak state transfer in §3, pp. 4–5.",
+        "path": "README.md",
+        "prior_credit": "Coutinho, Guo, and Schmeits pose Open Problem 7.1 and report one ten-vertex non-star example in Figure 10. The fixed TrureTuring declaration proves the existence of non-star trees of unbounded order with Laplacian peak state transfer.",
+        "revision": "75d85ed8cc1605cdc164c0796ed06c3b37f75d5e",
+        "sha256": "8d72cfc88c07e304e5ffd33baed1536c234e27c190ecedd7ea006147c563c097"
+      },
+      "state": "preparing",
+      "target_digest": "c1bde985230b9b6ed577ea0730039b31f74c12d3be712198fd32d852ed5ecfa7"
+    }
+  }
 }
